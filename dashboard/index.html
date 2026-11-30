@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar: pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span class="brand-name">TOKEN RADAR</span></div>
+    <div class="top-meta"><span id="meta-asof"></span><span>DefiLlama protocol index</span><span id="meta-model"></span></div>
+  </header>
+
+  <section class="lede">
+    <div>
+      <h1 id="headline">Pre-token protocols, ranked by implied value</h1>
+      <p id="lede-text">The watchlist is the floor: every protocol with at least $50M of TVL and no token on record. The early radar adds the pre-token protocols below that floor, by TVL. Implied value is a model, not a promise, and never a prediction that a token will launch.</p>
+    </div>
+    <div class="facts" id="facts"></div>
+  </section>
+
+  <section class="spotlight" id="spotlight" aria-label="Top three protocols"></section>
+
+  <div class="controls" role="search">
+    <div class="field"><label for="q">Search</label><input type="search" id="q" placeholder="Search name, category or chain" autocomplete="off"></div>
+    <div class="field"><label for="category">Category</label><select id="category"></select></div>
+    <div class="field"><label for="chain">Chain</label><select id="chain"></select></div>
+    <div class="field"><label for="sort">Sort by</label><select id="sort">
+      <option value="implied">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Age with no token</option>
+      <option value="name">Name</option>
+    </select></div>
+    <label class="check"><input type="checkbox" id="watchlist-only"> Watchlist only</label>
+    <div class="tabs" role="tablist" aria-label="Token status">
+      <button type="button" id="tab-pre" role="tab" aria-selected="true">Pre-token</button>
+      <button type="button" id="tab-live" role="tab" aria-selected="false">Live token</button>
+      <button type="button" id="tab-model" role="tab" aria-selected="false">How it works</button>
+    </div>
+    <span class="count" id="count"></span>
+  </div>
+
+  <section id="detail" class="detail" hidden></section>
+
+  <main id="board" tabindex="-1"></main>
+
+  <section class="panel model" id="model-panel">
+    <h2>How implied value is computed</h2>
+    <p class="sub">One function scores every protocol, from the snapshot's own figures. No protocol name is special-cased and no row is hand-picked.</p>
+    <div class="formula" id="formula"></div>
+    <p class="sub" id="model-note"></p>
+    <h3>What the watchlist is</h3>
+    <p class="sub">A protocol is on the watchlist when it holds at least $50M of TVL, records no token (no market cap, no CoinGecko id, no symbol), and is not a wrapped, staked or bridged product of a token that already trades. A protocol below the floor, or one the list leaves out, is no worse a subject: the board ranks the early ones too, and the live-token protocols are set aside with their market caps, which are facts, not a model.</p>
+    <h3>How to read a farm plan</h3>
+    <p class="sub">Each plan is derived from the protocol's category, chains, TVL and age: the action fits the category, the capital fits the size, the hold fits the age. Use a fresh wallet, never pay to claim, and claim only from the link the protocol itself publishes. An airdrop is never guaranteed, and a protocol that records no token may still have one its record does not carry.</p>
+  </section>
+
+  <footer class="foot">
+    <span id="foot-source"></span>
+    <span>Implied values are this radar's own claim, not a price and not advice.</span>
+  </footer>
+</div>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
